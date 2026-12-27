@@ -14,6 +14,7 @@
     "format": "prettier --write src"
   },
   "dependencies": {
+    "@fontsource-variable/noto-sans-kr": "^6.0.0",
     "@tanstack/react-query": "^5.108.11",
     "motion": "^15.0.3",
     "react": "^19.3.1",
