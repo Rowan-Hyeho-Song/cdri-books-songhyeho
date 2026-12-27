@@ -2,7 +2,7 @@ import { motion } from 'motion/react'
 
 import { LIST_STYLE } from '@/components/book/listStyle'
 import { useCardColumns } from '@/hooks/useCardColumns'
-import { useViewOptionStore } from '@/stores/viewOptionStore'
+import { useViewMode } from '@/hooks/useViewMode'
 import { getFullRowCount } from '@/utils/grid'
 
 interface BookListSkeletonProps {
@@ -10,7 +10,7 @@ interface BookListSkeletonProps {
 }
 
 export default function BookListSkeleton({ count }: BookListSkeletonProps) {
-  const viewMode = useViewOptionStore((state) => state.viewMode)
+  const viewMode = useViewMode()
 
   const columns = useCardColumns()
   const isCard = viewMode === 'card'

@@ -8,7 +8,9 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:pagination": "vite --mode pagination",
     "build": "tsc -b && vite build",
+    "build:pagination": "tsc -b && vite build --mode pagination",
     "preview": "vite preview",
     "lint": "oxlint",
     "format": "prettier --write src"

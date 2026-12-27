@@ -3,8 +3,12 @@ import { useSearchParams } from 'react-router'
 import { SEARCH_TARGETS, type SearchTarget } from '@/api/books'
 import PageTitle from '@/components/common/PageTitle'
 import DetailSearch from '@/components/search/DetailSearch'
+import InfiniteSearchResult from '@/components/search/InfiniteSearchResult'
+import PagedSearchResult from '@/components/search/PagedSearchResult'
 import SearchBox from '@/components/search/SearchBox'
-import SearchResult from '@/components/search/SearchResult'
+import { IS_PAGINATION } from '@/config'
+
+const SearchResult = IS_PAGINATION ? PagedSearchResult : InfiniteSearchResult
 
 export default function SearchPage() {
   // 새로고침, 뒤로가기해도 검색어 남게 URL로 관리

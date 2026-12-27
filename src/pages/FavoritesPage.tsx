@@ -1,24 +1,15 @@
-import { useState } from 'react'
-
-import { PAGE_SIZE } from '@/api/books'
-import BookList from '@/components/book/BookList'
 import BookListHeader from '@/components/book/BookListHeader'
 import NoData from '@/components/common/NoData'
 import PageTitle from '@/components/common/PageTitle'
-import { useInfiniteScroll } from '@/hooks/useInfiniteScroll'
+import InfiniteFavorites from '@/components/favorite/InfiniteFavorites'
+import PagedFavorites from '@/components/favorite/PagedFavorites'
+import { IS_PAGINATION } from '@/config'
 import { useFavoriteStore } from '@/stores/favoriteStore'
+
+const FavoriteList = IS_PAGINATION ? PagedFavorites : InfiniteFavorites
 
 export default function FavoritesPage() {
   const favorites = useFavoriteStore((state) => state.favorites)
-  const [page, setPage] = useState(1)
-
-  const visibleBooks = favorites.slice(0, page * PAGE_SIZE)
-  const hasMore = visibleBooks.length < favorites.length
-
-  const endRef = useInfiniteScroll({
-    enabled: hasMore,
-    onReachEnd: () => setPage(page + 1),
-  })
 
   return (
     <>
@@ -28,14 +19,12 @@ export default function FavoritesPage() {
       </div>
 
       {favorites.length > 0 ? (
-        <BookList books={visibleBooks} hasMore={hasMore} />
+        <FavoriteList books={favorites} />
       ) : (
         <div className="pt-21">
           <NoData message="찜한 책이 없습니다." />
         </div>
       )}
-
-      <div ref={endRef} />
     </>
   )
 }

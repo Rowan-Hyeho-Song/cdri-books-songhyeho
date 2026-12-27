@@ -5,7 +5,7 @@ import type { Book } from '@/api/books'
 import BookListItem from '@/components/book/BookListItem'
 import { LIST_STYLE } from '@/components/book/listStyle'
 import { useCardColumns } from '@/hooks/useCardColumns'
-import { useViewOptionStore } from '@/stores/viewOptionStore'
+import { useViewMode } from '@/hooks/useViewMode'
 import { getFullRowCount } from '@/utils/grid'
 
 const MAX_STAGGER_COUNT = 10
@@ -16,7 +16,7 @@ interface BookListProps {
 }
 
 export default function BookList({ books, hasMore }: BookListProps) {
-  const viewMode = useViewOptionStore((state) => state.viewMode)
+  const viewMode = useViewMode()
   const columns = useCardColumns()
   const [openIsbns, setOpenIsbns] = useState<string[]>([])
 
