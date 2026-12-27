@@ -1,3 +1,4 @@
+import { MotionConfig } from 'motion/react'
 import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 
@@ -9,9 +10,10 @@ const FavoritesPage = lazy(() => import('@/pages/FavoritesPage'))
 
 export default function App() {
   return (
-    <>
+    // 운영체제에서 '동작 줄이기'를 켠 사용자에게는 움직임을 줄인다.
+    <MotionConfig reducedMotion="user">
       <Header />
-      <main>
+      <main className="mx-auto max-w-[1000px] px-5 pt-10 pb-20 sm:pt-20">
         <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<SearchPage />} />
@@ -20,6 +22,6 @@ export default function App() {
           </Routes>
         </Suspense>
       </main>
-    </>
+    </MotionConfig>
   )
 }
