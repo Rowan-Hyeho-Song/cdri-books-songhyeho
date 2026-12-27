@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 
+import { createBook } from '../src/test/createBook'
 import { createBooks, mockBooks } from './mockBooks'
 
 test.beforeEach(({ page }) => mockBooks(page, createBooks(25)))
@@ -98,4 +99,23 @@ test('인터넷이 끊기면 결과 없음이 아니라 오류로 안내한다',
   await mockBooks(page, createBooks(25))
   await page.getByRole('button', { name: '다시 시도' }).click()
   await expect(page.getByRole('article')).toHaveCount(10)
+})
+
+test('표지를 불러올 수 없으면 기본 이미지를 보여준다', async ({ page }) => {
+  await page.route('https://covers.test/**', (route) =>
+    route.fulfill({ status: 404 }),
+  )
+  await mockBooks(page, [
+    createBook({ url: 'https://example.com/1', thumbnail: '' }),
+    createBook({
+      url: 'https://example.com/2',
+      thumbnail: 'https://covers.test/1',
+    }),
+    createBook({ url: 'https://example.com/3', thumbnail: '//' }),
+  ])
+  await page.goto('/?query=리액트')
+  await expect(page.getByAltText('표지 없음')).toHaveCount(3)
+
+  await page.getByRole('button', { name: '카드로 보기' }).click()
+  await expect(page.getByAltText('표지 없음')).toHaveCount(3)
 })
