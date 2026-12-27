@@ -6,6 +6,7 @@ import { getOriginalCoverUrl } from '@/utils/cover'
 
 const SIZE_STYLE = {
   small: 'h-[68px] w-12',
+  card: 'aspect-3/4 w-full',
   large: 'h-[200px] w-[150px] lg:h-[280px] lg:w-[210px]',
 }
 
@@ -15,7 +16,7 @@ interface BookCoverProps {
 }
 
 export default function BookCover({ book, size }: BookCoverProps) {
-  // 작은 표지랑 큰 표지 layoutId가 같아야 이어서 커짐
+  // 작은 표지랑 큰 표지 layoutId가 같아야 shared element 적용
   const layoutId = `cover-${book.isbn}`
 
   if (!book.thumbnail) {
@@ -33,7 +34,7 @@ export default function BookCover({ book, size }: BookCoverProps) {
     <motion.img
       layoutId={layoutId}
       src={
-        size === 'large' ? getOriginalCoverUrl(book.thumbnail) : book.thumbnail
+        size === 'small' ? book.thumbnail : getOriginalCoverUrl(book.thumbnail)
       }
       alt={`${book.title} 표지`}
       loading="lazy"

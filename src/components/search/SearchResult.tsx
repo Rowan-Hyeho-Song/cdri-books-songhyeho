@@ -1,16 +1,18 @@
 import BookList from '@/components/book/BookList'
+import BookListHeader from '@/components/book/BookListHeader'
 import BookListSkeleton from '@/components/book/BookListSkeleton'
-import CountText from '@/components/common/CountText'
 import ErrorMessage from '@/components/common/ErrorMessage'
 import NoData from '@/components/common/NoData'
 import { useBookSearch } from '@/hooks/useBookSearch'
 import { useInfiniteScroll } from '@/hooks/useInfiniteScroll'
+import { useViewOptionStore } from '@/stores/viewOptionStore'
 
 interface SearchResultProps {
   query: string
 }
 
 export default function SearchResult({ query }: SearchResultProps) {
+  const pageSize = useViewOptionStore((state) => state.pageSize)
   const {
     data,
     isLoading,
@@ -21,7 +23,7 @@ export default function SearchResult({ query }: SearchResultProps) {
     isFetchingNextPage,
     isFetchNextPageError,
     fetchNextPage,
-  } = useBookSearch(query)
+  } = useBookSearch(query, pageSize)
 
   const endRef = useInfiniteScroll({
     enabled: hasNextPage && !isFetching && !isFetchNextPageError,
@@ -31,7 +33,7 @@ export default function SearchResult({ query }: SearchResultProps) {
   const books = data?.books ?? []
 
   const renderContent = () => {
-    if (isLoading) return <BookListSkeleton count={10} />
+    if (isLoading) return <BookListSkeleton count={pageSize} />
 
     if (books.length > 0) return <BookList books={books} />
 
@@ -59,7 +61,7 @@ export default function SearchResult({ query }: SearchResultProps) {
 
   return (
     <section>
-      <CountText label="도서 검색 결과" count={data?.totalCount ?? 0} />
+      <BookListHeader label="도서 검색 결과" count={data?.totalCount ?? 0} />
 
       <div className="mt-9">
         {renderContent()}
