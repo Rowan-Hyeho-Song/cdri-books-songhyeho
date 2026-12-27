@@ -24,7 +24,7 @@ npm run dev
 `.env`에는 [카카오 개발자](https://developers.kakao.com)에서 발급받은 REST API 키를 넣습니다.
 
 ```
-VITE_KAKAO_REST_API_KEY=발급받은_REST_API_키
+KAKAO_REST_API_KEY=발급받은_REST_API_키
 ```
 
 ### 목록 방식 선택
@@ -87,6 +87,11 @@ src
 
 - **서버 데이터** (검색 결과): React Query가 캐시, 재시도, 로딩 상태를 관리합니다.
 - **브라우저 데이터** (찜, 검색 기록, 보기 방식): zustand에 두고 localStorage에 저장합니다.
+
+### API 키 보호
+
+브라우저는 `/api/books`로만 요청하고, [`vite.config.ts`](vite.config.ts)의 프록시가 카카오 API로 전달하면서 키를 붙입니다. 키가 브라우저와 빌드 결과물에 남지 않습니다.\
+프록시는 `npm run dev`와 `npm run preview`에서 동작하므로, 실제로 배포할 때는 같은 역할을 하는 서버가 필요합니다.
 
 ## 라이브러리 선택 이유
 

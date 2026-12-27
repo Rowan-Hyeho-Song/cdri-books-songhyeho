@@ -1,4 +1,5 @@
-const BOOK_SEARCH_URL = 'https://dapi.kakao.com/v3/search/book'
+// vite.config.ts의 proxy를 거쳐서 카카오 API로 감
+const BOOK_SEARCH_URL = '/api/books'
 
 export const PAGE_SIZE = 10
 
@@ -57,12 +58,7 @@ export async function searchBooks({
   })
   if (target) params.set('target', target)
 
-  const response = await fetch(`${BOOK_SEARCH_URL}?${params}`, {
-    headers: {
-      Authorization: `KakaoAK ${import.meta.env.VITE_KAKAO_REST_API_KEY}`,
-    },
-    signal,
-  })
+  const response = await fetch(`${BOOK_SEARCH_URL}?${params}`, { signal })
 
   if (!response.ok) {
     throw new Error(`책 검색에 실패했습니다. (상태 코드: ${response.status})`)
