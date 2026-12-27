@@ -1,14 +1,26 @@
-import CountText from '@/components/common/CountText'
-import NoData from '@/components/common/NoData'
+import { useSearchParams } from 'react-router'
+
+import PageTitle from '@/components/common/PageTitle'
+import SearchBox from '@/components/search/SearchBox'
+import SearchResult from '@/components/search/SearchResult'
 
 export default function SearchPage() {
+  // 새로고침, 뒤로가기해도 검색어 남게 URL로 관리
+  const [searchParams, setSearchParams] = useSearchParams()
+  const query = searchParams.get('query') ?? ''
+
   return (
     <>
-      <h1 className="mb-5 text-title2 text-ink-title">도서 검색</h1>
-      <CountText label="도서 검색 결과" count={0} />
-      <div className="mt-30">
-        <NoData message="검색어를 입력해 책을 찾아보세요." />
+      <PageTitle>도서 검색</PageTitle>
+      <div className="mt-7 mb-6">
+        {/* 뒤로가기하면 입력창 값도 같이 바뀌게 key로 초기화 */}
+        <SearchBox
+          key={query}
+          initialKeyword={query}
+          onSearch={(keyword) => setSearchParams({ query: keyword })}
+        />
       </div>
+      <SearchResult query={query} />
     </>
   )
 }

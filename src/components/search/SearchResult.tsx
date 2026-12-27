@@ -1,0 +1,81 @@
+import BookList from '@/components/book/BookList'
+import BookListSkeleton from '@/components/book/BookListSkeleton'
+import CountText from '@/components/common/CountText'
+import ErrorMessage from '@/components/common/ErrorMessage'
+import NoData from '@/components/common/NoData'
+import { useBookSearch } from '@/hooks/useBookSearch'
+import { useInfiniteScroll } from '@/hooks/useInfiniteScroll'
+
+interface SearchResultProps {
+  query: string
+}
+
+export default function SearchResult({ query }: SearchResultProps) {
+  const {
+    data,
+    isLoading,
+    isError,
+    refetch,
+    hasNextPage,
+    isFetching,
+    isFetchingNextPage,
+    isFetchNextPageError,
+    fetchNextPage,
+  } = useBookSearch(query)
+
+  const endRef = useInfiniteScroll({
+    enabled: hasNextPage && !isFetching && !isFetchNextPageError,
+    onReachEnd: fetchNextPage,
+  })
+
+  const books = data?.books ?? []
+
+  const renderContent = () => {
+    if (isLoading) return <BookListSkeleton count={10} />
+
+    if (books.length > 0) return <BookList books={books} />
+
+    if (isError) {
+      return (
+        <ErrorMessage
+          message="도서를 불러오지 못했습니다."
+          onRetry={() => refetch()}
+        />
+      )
+    }
+
+    return (
+      <div className="pt-21">
+        <NoData
+          message={
+            query
+              ? '검색된 결과가 없습니다.'
+              : '검색어를 입력해 책을 찾아보세요.'
+          }
+        />
+      </div>
+    )
+  }
+
+  return (
+    <section>
+      <CountText label="도서 검색 결과" count={data?.totalCount ?? 0} />
+
+      <div className="mt-9">
+        {renderContent()}
+        {isFetchingNextPage && <BookListSkeleton count={3} />}
+      </div>
+
+      {isFetchNextPageError && !isFetchingNextPage && (
+        <div className="mt-9">
+          <ErrorMessage
+            message="다음 목록을 불러오지 못했습니다."
+            onRetry={() => fetchNextPage()}
+          />
+        </div>
+      )}
+
+      <div ref={endRef} />
+    </section>
+  )
+}
