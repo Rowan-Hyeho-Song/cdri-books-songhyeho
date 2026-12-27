@@ -37,3 +37,20 @@ test('ISBN이 같은 월간지도 누른 책만 찜하고 펼친다', async ({ p
   ).toHaveAttribute('aria-pressed', 'false')
   await expect(page.getByText('책 소개', { exact: true })).toHaveCount(2)
 })
+
+test('탭 두 개에서 찜해도 서로 지워지지 않는다', async ({ page, context }) => {
+  const otherPage = await context.newPage()
+  for (const tab of [page, otherPage]) {
+    await mockBooks(tab, createBooks(3))
+    await tab.goto('/?query=리액트')
+  }
+
+  await page.getByRole('button', { name: '책 1 찜하기' }).click()
+  await expect(
+    otherPage.getByRole('button', { name: '책 1 찜하기' }),
+  ).toHaveAttribute('aria-pressed', 'true')
+
+  await otherPage.getByRole('button', { name: '책 2 찜하기' }).click()
+  await page.getByRole('link', { name: '내가 찜한 책' }).click()
+  await expect(page.getByRole('article')).toHaveCount(2)
+})

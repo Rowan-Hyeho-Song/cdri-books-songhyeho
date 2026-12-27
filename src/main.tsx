@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
 
 import App from '@/App'
+import { syncTabs } from '@/stores/syncTabs'
 import '@fontsource-variable/noto-sans-kr'
 import '@/styles/index.css'
 
@@ -18,6 +19,8 @@ const queryClient = new QueryClient({
     },
   },
 })
+
+syncTabs()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
