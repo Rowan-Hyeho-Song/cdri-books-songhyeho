@@ -27,6 +27,14 @@ function BookListItem({ book, viewMode, isOpen, onToggle }: BookListItemProps) {
     toggleRef.current?.focus({ preventScroll: true })
   }
 
+  const getButtonStyle = () => {
+    if (isClosedCard) return 'bottom-0 px-0'
+
+    // 리스트는 제목 두 줄 돼도 가운데, 상세보기는 위쪽 고정
+    const top = isOpen ? 'md:top-[26px]' : 'md:top-1/2 md:-translate-y-1/2'
+    return `bottom-4 md:right-4 md:bottom-auto md:w-[115px] ${top}`
+  }
+
   const renderContent = () => {
     if (isOpen) return <BookDetail book={book} />
     if (viewMode === 'card') return <BookCard book={book} />
@@ -38,7 +46,7 @@ function BookListItem({ book, viewMode, isOpen, onToggle }: BookListItemProps) {
       // 모양 바뀌면 새로 그려서 표지만 이동, 그대로인 책은 옆으로 밀리기만 함
       key={isOpen ? 'detail' : viewMode}
       layout="position"
-      className={`relative bg-white ${isClosedCard ? '' : 'border-b border-divider'}`}
+      className={`relative bg-white ${isClosedCard ? 'h-full' : 'border-b border-divider'}`}
     >
       {renderContent()}
 
@@ -49,11 +57,7 @@ function BookListItem({ book, viewMode, isOpen, onToggle }: BookListItemProps) {
         aria-expanded={isOpen}
         aria-label={`${book.title} 상세보기`}
         onClick={handleToggle}
-        className={`absolute right-0 w-[calc(50%-4px)] ${
-          isClosedCard
-            ? 'bottom-0 px-0'
-            : 'bottom-4 md:top-[26px] md:right-4 md:bottom-auto md:w-[115px]'
-        }`}
+        className={`absolute right-0 w-[calc(50%-4px)] ${getButtonStyle()}`}
       >
         상세보기
         <img

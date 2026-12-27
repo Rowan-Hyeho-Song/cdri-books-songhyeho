@@ -4,23 +4,25 @@ import type { Book } from '@/api/books'
 
 interface BookTitleProps {
   book: Book
-  isColumn?: boolean
 }
 
-export default function BookTitle({ book, isColumn = false }: BookTitleProps) {
+export default function BookTitle({ book }: BookTitleProps) {
+  const authors = book.authors.join(', ')
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className={`flex min-w-0 flex-col ${isColumn ? '' : 'lg:flex-row lg:items-center lg:gap-4'}`}
+      className="min-w-0 break-words"
     >
-      <h2 className="truncate text-title3" title={book.title}>
+      <h2 className="line-clamp-2 text-title3" title={book.title}>
         {book.title}
       </h2>
       <p
-        className={`min-h-[22px] truncate text-body2 text-ink-secondary ${isColumn ? '' : 'lg:max-w-[40%] lg:shrink-0'}`}
+        className="line-clamp-2 min-h-[22px] text-body2 text-ink-secondary"
+        title={authors}
       >
-        {book.authors.join(', ')}
+        {authors}
       </p>
     </motion.div>
   )

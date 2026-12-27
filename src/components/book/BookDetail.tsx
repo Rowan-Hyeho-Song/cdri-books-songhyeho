@@ -14,7 +14,7 @@ interface BookDetailProps {
 
 export default function BookDetail({ book }: BookDetailProps) {
   return (
-    <div className="flex flex-wrap gap-x-8 gap-y-6 pt-6 pb-4 md:px-4 lg:h-[343px] lg:flex-nowrap lg:pb-10 lg:pl-[54px]">
+    <div className="flex flex-wrap gap-x-8 gap-y-6 pt-6 pb-4 md:px-4 lg:min-h-[343px] lg:flex-nowrap lg:pb-10 lg:pl-[54px]">
       <BookCover book={book} size="large" />
 
       <div className="min-w-0 flex-1 basis-60 lg:max-w-[360px] lg:pt-5">

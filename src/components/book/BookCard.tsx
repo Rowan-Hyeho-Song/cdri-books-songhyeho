@@ -10,12 +10,13 @@ interface BookCardProps {
 
 export default function BookCard({ book }: BookCardProps) {
   return (
-    <div className="flex flex-col">
+    <div className="flex h-full flex-col">
       <BookCover book={book} size="card" />
       <div className="mt-3">
-        <BookTitle book={book} isColumn />
+        <BookTitle book={book} />
       </div>
-      <p className="mt-1 mb-3 text-title3">{getDisplayPrice(book)}</p>
+      {/* 제목 줄 수 달라도 옆 카드랑 버튼 높이 맞게 아래로 붙임 */}
+      <p className="mt-auto pt-1 pb-3 text-title3">{getDisplayPrice(book)}</p>
       <ButtonLink
         href={book.url}
         size="small"
