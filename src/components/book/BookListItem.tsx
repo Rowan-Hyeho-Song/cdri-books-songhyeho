@@ -14,7 +14,7 @@ interface BookListItemProps {
   book: Book
   viewMode: ViewMode
   isOpen: boolean
-  onToggle: (isbn: string) => void
+  onToggle: (url: string) => void
 }
 
 function BookListItem({ book, viewMode, isOpen, onToggle }: BookListItemProps) {
@@ -23,7 +23,7 @@ function BookListItem({ book, viewMode, isOpen, onToggle }: BookListItemProps) {
 
   const handleToggle = () => {
     // 새로 그려진 버튼으로 포커스 옮김
-    flushSync(() => onToggle(book.isbn))
+    flushSync(() => onToggle(book.url))
     toggleRef.current?.focus({ preventScroll: true })
   }
 

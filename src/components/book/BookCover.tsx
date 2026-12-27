@@ -19,7 +19,7 @@ interface BookCoverProps {
 export default function BookCover({ book, size }: BookCoverProps) {
   const isSmall = size === 'small'
   // 작은 표지랑 큰 표지 layoutId가 같아야 shared element 적용
-  const layoutId = `cover-${book.isbn}`
+  const layoutId = `cover-${book.url}`
 
   return (
     // 이동할 때 옆 책에 안 가리게 z-10

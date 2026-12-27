@@ -18,22 +18,18 @@ interface BookListProps {
 export default function BookList({ books, hasMore }: BookListProps) {
   const viewMode = useViewMode()
   const columns = useCardColumns()
-  const [openIsbns, setOpenIsbns] = useState<string[]>([])
+  const [openUrls, setOpenUrls] = useState<string[]>([])
 
-  const toggleOpen = useCallback((isbn: string) => {
-    setOpenIsbns((prev) =>
-      prev.includes(isbn)
-        ? prev.filter((item) => item !== isbn)
-        : [...prev, isbn],
+  const toggleOpen = useCallback((url: string) => {
+    setOpenUrls((prev) =>
+      prev.includes(url) ? prev.filter((item) => item !== url) : [...prev, url],
     )
   }, [])
 
   const getVisibleBooks = () => {
     if (viewMode === 'list' || !hasMore) return books
 
-    const openCount = books.filter(({ isbn }) =>
-      openIsbns.includes(isbn),
-    ).length
+    const openCount = books.filter(({ url }) => openUrls.includes(url)).length
 
     // 줄 못 채운 책은 다음 목록이랑 같이 보여줌
     return books.slice(0, getFullRowCount(books.length, columns, openCount))
@@ -62,7 +58,7 @@ export default function BookList({ books, hasMore }: BookListProps) {
         <AnimatePresence mode="popLayout">
           {visibleBooks.map((book, index) => (
             <motion.li
-              key={book.isbn}
+              key={book.url}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, transition: { duration: 0.2 } }}
@@ -73,7 +69,7 @@ export default function BookList({ books, hasMore }: BookListProps) {
               <BookListItem
                 book={book}
                 viewMode={viewMode}
-                isOpen={openIsbns.includes(book.isbn)}
+                isOpen={openUrls.includes(book.url)}
                 onToggle={toggleOpen}
               />
             </motion.li>

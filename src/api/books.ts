@@ -13,6 +13,7 @@ export const SEARCH_TARGETS: { value: SearchTarget; label: string }[] = [
 export interface Book {
   title: string
   contents: string
+  // 월간지는 호가 달라도 isbn이 같아서 책 구분은 url로 함
   url: string
   isbn: string
   datetime: string

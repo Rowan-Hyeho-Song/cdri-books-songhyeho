@@ -15,11 +15,11 @@ export const useFavoriteStore = create<FavoriteState>()(
       favorites: [],
       toggleFavorite: (book) =>
         set(({ favorites }) => {
-          const isFavorite = favorites.some(({ isbn }) => isbn === book.isbn)
+          const isFavorite = favorites.some(({ url }) => url === book.url)
 
           return {
             favorites: isFavorite
-              ? favorites.filter(({ isbn }) => isbn !== book.isbn)
+              ? favorites.filter(({ url }) => url !== book.url)
               : [book, ...favorites],
           }
         }),

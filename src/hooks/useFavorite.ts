@@ -3,7 +3,7 @@ import { useFavoriteStore } from '@/stores/favoriteStore'
 
 export function useFavorite(book: Book) {
   const isFavorite = useFavoriteStore((state) =>
-    state.favorites.some(({ isbn }) => isbn === book.isbn),
+    state.favorites.some(({ url }) => url === book.url),
   )
   const toggleFavorite = useFavoriteStore((state) => state.toggleFavorite)
 

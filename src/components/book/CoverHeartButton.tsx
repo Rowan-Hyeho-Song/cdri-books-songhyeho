@@ -18,7 +18,7 @@ export default function CoverHeartButton({
 
   return (
     <motion.button
-      layoutId={`heart-${book.isbn}`}
+      layoutId={`heart-${book.url}`}
       type="button"
       aria-label={`${book.title} 찜하기`}
       aria-pressed={isFavorite}
