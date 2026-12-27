@@ -6,12 +6,14 @@ interface SearchHistoryProps {
   keywords: string[]
   onSelect: (keyword: string) => void
   onRemove: (keyword: string) => void
+  onClear: () => void
 }
 
 export default function SearchHistory({
   keywords,
   onSelect,
   onRemove,
+  onClear,
 }: SearchHistoryProps) {
   return (
     <motion.div
@@ -21,7 +23,18 @@ export default function SearchHistory({
       transition={{ duration: 0.2 }}
       className="overflow-hidden rounded-b-[25px]"
     >
-      <ul aria-label="최근 검색어" className="pt-[7px] pb-4">
+      <div className="flex h-9 items-center justify-between pr-[25px] pl-[51px] text-body2">
+        <p className="font-bold">최근 검색 기록</p>
+        <button
+          type="button"
+          onClick={onClear}
+          className="text-ink-subtitle transition-colors hover:text-ink"
+        >
+          전체 삭제
+        </button>
+      </div>
+
+      <ul aria-label="최근 검색 기록" className="pb-4">
         {keywords.map((keyword) => (
           <li
             key={keyword}

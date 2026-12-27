@@ -7,6 +7,7 @@ interface SearchHistoryState {
   keywords: string[]
   addKeyword: (keyword: string) => void
   removeKeyword: (keyword: string) => void
+  clearKeywords: () => void
 }
 
 export const useSearchHistoryStore = create<SearchHistoryState>()(
@@ -25,6 +26,7 @@ export const useSearchHistoryStore = create<SearchHistoryState>()(
         set(({ keywords }) => ({
           keywords: keywords.filter((item) => item !== keyword),
         })),
+      clearKeywords: () => set({ keywords: [] }),
     }),
     { name: 'search-history' },
   ),

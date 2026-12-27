@@ -20,7 +20,8 @@ export default function SearchBox({
 }: SearchBoxProps) {
   const [keyword, setKeyword] = useState(initialKeyword)
   const [isHistoryOpen, setIsHistoryOpen] = useState(false)
-  const { keywords, addKeyword, removeKeyword } = useSearchHistoryStore()
+  const { keywords, addKeyword, removeKeyword, clearKeywords } =
+    useSearchHistoryStore()
 
   const inputRef = useRef<HTMLInputElement>(null)
   const closeHistory = useCallback(() => setIsHistoryOpen(false), [])
@@ -42,6 +43,11 @@ export default function SearchBox({
 
   const handleRemove = (removedKeyword: string) => {
     removeKeyword(removedKeyword)
+    inputRef.current?.focus()
+  }
+
+  const handleClear = () => {
+    clearKeywords()
     inputRef.current?.focus()
   }
 
@@ -90,6 +96,7 @@ export default function SearchBox({
               keywords={keywords}
               onSelect={search}
               onRemove={handleRemove}
+              onClear={handleClear}
             />
           )}
         </AnimatePresence>
