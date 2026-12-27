@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import type { Book } from '@/api/books'
 import BookCover from '@/components/book/BookCover'
 import BookTitle from '@/components/book/BookTitle'
+import FavoriteButton from '@/components/book/FavoriteButton'
 import { ButtonLink } from '@/components/common/Button'
 import { formatPrice, getDisplayPrice, hasSalePrice } from '@/utils/price'
 
@@ -33,7 +34,7 @@ export default function BookDetail({ book }: BookDetailProps) {
         animate={{ opacity: 1 }}
         className="flex w-full flex-col justify-end lg:ml-auto lg:w-60"
       >
-        <dl className="mb-7 flex flex-col items-end gap-2 pr-1">
+        <dl className="mb-5 flex flex-col items-end gap-2 pr-1">
           {hasSalePrice(book) ? (
             <>
               <PriceRow label="원가">
@@ -45,6 +46,9 @@ export default function BookDetail({ book }: BookDetailProps) {
             <PriceRow label="원가">{getDisplayPrice(book)}</PriceRow>
           )}
         </dl>
+        <div className="mb-2">
+          <FavoriteButton book={book} />
+        </div>
         <ButtonLink href={book.url} className="w-[calc(50%-4px)] md:w-full">
           구매하기
         </ButtonLink>

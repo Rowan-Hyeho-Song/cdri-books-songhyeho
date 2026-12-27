@@ -1,17 +1,41 @@
-import CountText from '@/components/common/CountText'
+import { useState } from 'react'
+
+import BookList from '@/components/book/BookList'
+import BookListHeader from '@/components/book/BookListHeader'
 import NoData from '@/components/common/NoData'
 import PageTitle from '@/components/common/PageTitle'
+import { useInfiniteScroll } from '@/hooks/useInfiniteScroll'
+import { useFavoriteStore } from '@/stores/favoriteStore'
+import { useViewOptionStore } from '@/stores/viewOptionStore'
 
 export default function FavoritesPage() {
+  const favorites = useFavoriteStore((state) => state.favorites)
+  const pageSize = useViewOptionStore((state) => state.pageSize)
+  const [page, setPage] = useState(1)
+
+  const visibleBooks = favorites.slice(0, page * pageSize)
+
+  const endRef = useInfiniteScroll({
+    enabled: visibleBooks.length < favorites.length,
+    onReachEnd: () => setPage(page + 1),
+  })
+
   return (
     <>
       <PageTitle>내가 찜한 책</PageTitle>
-      <div className="mt-5">
-        <CountText label="찜한 책" count={0} />
+      <div className="mt-5 mb-9">
+        <BookListHeader label="찜한 책" count={favorites.length} />
       </div>
-      <div className="mt-30">
-        <NoData message="찜한 책이 없습니다." />
-      </div>
+
+      {favorites.length > 0 ? (
+        <BookList books={visibleBooks} />
+      ) : (
+        <div className="pt-21">
+          <NoData message="찜한 책이 없습니다." />
+        </div>
+      )}
+
+      <div ref={endRef} />
     </>
   )
 }
