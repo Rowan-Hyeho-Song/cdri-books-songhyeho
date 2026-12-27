@@ -9,16 +9,12 @@ import { useSearchHistoryStore } from '@/stores/searchHistoryStore'
 
 interface SearchBoxProps {
   initialKeyword: string
-  detailLabel?: string
-  isSearched: boolean
   onSearch: (keyword: string) => void
   onReset: () => void
 }
 
 export default function SearchBox({
   initialKeyword,
-  detailLabel,
-  isSearched,
   onSearch,
   onReset,
 }: SearchBoxProps) {
@@ -57,7 +53,7 @@ export default function SearchBox({
 
   return (
     // 기록이 펼쳐져도 아래 목록 안 밀리게 absolute로 띄움
-    <div className="relative h-[50px] md:max-w-[480px] md:flex-1">
+    <div className="relative h-[50px] md:w-[480px] md:shrink-0">
       <div
         ref={containerRef}
         className="absolute inset-x-0 top-0 z-20 rounded-[25px] bg-light-gray outline-primary has-[input:focus]:outline-2"
@@ -68,32 +64,21 @@ export default function SearchBox({
           className="flex h-[50px] items-center gap-[11px] px-2.5"
         >
           <img src={searchIcon} alt="" />
-          {/* 새 검색어 입력하면 숨김, 상세 검색이랑 같이 검색되는 걸로 안 보이게 */}
-          {detailLabel && !keyword && (
-            <label
-              htmlFor="book-search"
-              title={detailLabel}
-              className="min-w-0 truncate rounded-full bg-primary px-3 py-1 text-body2 text-white"
-            >
-              {detailLabel}
-            </label>
-          )}
           <input
-            id="book-search"
             ref={inputRef}
             value={keyword}
             onChange={(event) => setKeyword(event.target.value)}
             onFocus={() => setIsHistoryOpen(true)}
             onClick={() => setIsHistoryOpen(true)}
-            placeholder={detailLabel ? '' : '검색어를 입력하세요'}
+            placeholder="검색어를 입력하세요"
             aria-label="도서 검색어"
             autoComplete="off"
             spellCheck={false}
             enterKeyHint="search"
-            className="min-w-4 flex-1 text-caption text-black outline-none placeholder:text-ink-subtitle"
+            className="min-w-0 flex-1 text-caption text-black outline-none placeholder:text-ink-subtitle"
           />
           {/* 검색한 상태에서만 노출, 기록 삭제 버튼이랑 세로줄 맞춤 */}
-          {isSearched && (
+          {initialKeyword && (
             <button
               type="button"
               aria-label="검색 초기화"

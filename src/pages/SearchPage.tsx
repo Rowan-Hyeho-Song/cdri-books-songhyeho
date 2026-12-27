@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router'
 
 import { SEARCH_TARGETS, type SearchTarget } from '@/api/books'
 import PageTitle from '@/components/common/PageTitle'
+import DetailBadge from '@/components/search/DetailBadge'
 import DetailSearch from '@/components/search/DetailSearch'
 import InfiniteSearchResult from '@/components/search/InfiniteSearchResult'
 import PagedSearchResult from '@/components/search/PagedSearchResult'
@@ -37,16 +38,22 @@ export default function SearchPage() {
         <SearchBox
           key={`${target?.value}-${query}`}
           initialKeyword={target ? '' : query}
-          detailLabel={target && `${target.label}: ${query}`}
-          isSearched={query !== ''}
           onSearch={(keyword) => changeSearch({ query: keyword })}
           onReset={() => changeSearch({})}
         />
-        <DetailSearch
-          initialTarget={target?.value}
-          initialKeyword={target ? query : ''}
-          onSearch={handleDetailSearch}
-        />
+        <div className="relative flex min-w-0 gap-2">
+          <DetailSearch
+            initialTarget={target?.value}
+            initialKeyword={target ? query : ''}
+            onSearch={handleDetailSearch}
+          />
+          {target && (
+            <DetailBadge
+              label={`${target.label}: ${query}`}
+              onRemove={() => changeSearch({})}
+            />
+          )}
+        </div>
       </div>
       <SearchResult query={query} target={target} />
     </>

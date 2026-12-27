@@ -33,7 +33,7 @@ export default function DetailSearch({
   }
 
   return (
-    <div ref={containerRef} className="relative">
+    <div ref={containerRef} className="flex-1 md:relative md:flex-none">
       <Button
         ref={buttonRef}
         variant="outline"
@@ -54,8 +54,8 @@ export default function DetailSearch({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            // 모바일은 버튼이랑 같은 너비, PC는 버튼 가운데 맞춤
-            className="absolute top-full mt-3.5 w-full rounded-lg bg-white shadow-[0_4px_14px_6px_rgb(151_151_151/0.15)] md:left-1/2 md:w-[360px] md:-translate-x-1/2"
+            // 모바일은 화면 너비, PC는 버튼 가운데 맞춤
+            className="absolute top-full left-0 mt-3.5 w-full rounded-lg bg-white shadow-[0_4px_14px_6px_rgb(151_151_151/0.15)] md:left-1/2 md:w-[360px] md:-translate-x-1/2"
           >
             {/* 열 때마다 새로 그려서 지금 검색 중인 조건으로 시작 */}
             <DetailSearchForm
