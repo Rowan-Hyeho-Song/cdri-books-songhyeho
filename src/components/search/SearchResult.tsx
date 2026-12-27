@@ -61,13 +61,16 @@ export default function SearchResult({ query }: SearchResultProps) {
 
   return (
     <section>
-      <BookListHeader
-        // 입력창을 지워도 어떤 검색 결과인지 보이게
-        label={query ? `"${query}" 검색 결과` : '도서 검색 결과'}
-        count={data?.totalCount ?? 0}
-      />
+      {/* 고정된 검색창(82px) 바로 아래에 고정 */}
+      <div className="sticky top-[82px] z-20 bg-white pt-2 pb-4">
+        <BookListHeader
+          // 입력창을 지워도 어떤 검색 결과인지 보이게
+          label={query ? `"${query}" 검색 결과` : '도서 검색 결과'}
+          count={data?.totalCount ?? 0}
+        />
+      </div>
 
-      <div className="mt-9">
+      <div className="mt-5">
         {renderContent()}
         {isFetchingNextPage && <BookListSkeleton count={3} />}
       </div>

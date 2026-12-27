@@ -9,16 +9,27 @@ export default function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const query = searchParams.get('query') ?? ''
 
+  const handleSearch = (keyword: string) => {
+    setSearchParams({ query: keyword })
+    // 스크롤 내린 상태에서 검색하면 결과 처음부터 보이게
+    window.scrollTo(0, 0)
+  }
+
+  const handleReset = () => {
+    setSearchParams({})
+    window.scrollTo(0, 0)
+  }
+
   return (
     <>
       <PageTitle>도서 검색</PageTitle>
-      <div className="mt-7 mb-6">
+      <div className="sticky top-0 z-30 mt-3 bg-white py-4">
         {/* 뒤로가기하면 입력창 값도 같이 바뀌게 key로 초기화 */}
         <SearchBox
           key={query}
           initialKeyword={query}
-          onSearch={(keyword) => setSearchParams({ query: keyword })}
-          onReset={() => setSearchParams({})}
+          onSearch={handleSearch}
+          onReset={handleReset}
         />
       </div>
       <SearchResult query={query} />

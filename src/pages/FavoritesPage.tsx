@@ -23,7 +23,7 @@ export default function FavoritesPage() {
   return (
     <>
       <PageTitle>내가 찜한 책</PageTitle>
-      <div className="mt-5 mb-9">
+      <div className="sticky top-0 z-20 mt-1 mb-5 bg-white py-4">
         <BookListHeader label="찜한 책" count={favorites.length} />
       </div>
 

@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 
 import Header from '@/components/common/Header'
+import ScrollTopButton from '@/components/common/ScrollTopButton'
 import SearchPage from '@/pages/SearchPage'
 
 // 찜 목록은 들어갈 때 로드
@@ -25,6 +26,7 @@ export default function App() {
           </Routes>
         </Suspense>
       </main>
+      <ScrollTopButton />
     </MotionConfig>
   )
 }

@@ -57,6 +57,8 @@
   html {
     /* 스크롤바 생길 때 화면 밀림 방지 */
     scrollbar-gutter: stable;
+    /* Tab으로 이동할 때 고정된 검색창에 안 가리게 */
+    scroll-padding-top: 140px;
   }
 
   body {
