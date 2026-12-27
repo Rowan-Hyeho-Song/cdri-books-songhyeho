@@ -81,3 +81,21 @@ test('모바일 너비에서 가로로 넘치지 않는다', async ({ page }) =>
   )
   expect(pageWidth).toBeLessThanOrEqual(320)
 })
+
+test('인터넷이 끊기면 결과 없음이 아니라 오류로 안내한다', async ({
+  page,
+  context,
+}) => {
+  await page.goto('/')
+  // 가짜 응답은 오프라인에서도 오기 때문에 끔
+  await page.unrouteAll()
+  await context.setOffline(true)
+  await page.getByLabel('도서 검색어').fill('리액트')
+  await page.getByLabel('도서 검색어').press('Enter')
+  await expect(page.getByText('도서를 불러오지 못했습니다.')).toBeVisible()
+
+  await context.setOffline(false)
+  await mockBooks(page, createBooks(25))
+  await page.getByRole('button', { name: '다시 시도' }).click()
+  await expect(page.getByRole('article')).toHaveCount(10)
+})

@@ -10,9 +10,11 @@ import '@/styles/index.css'
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      // 책 정보는 잘 안 바뀌니까 5분 캐시
-      staleTime: 5 * 60 * 1000,
+      // 탭에 돌아올 때마다 불러온 목록을 전부 다시 요청하지 않게
+      staleTime: Infinity,
       retry: 1,
+      // 기본값은 오프라인이면 멈춰서 '결과 없음'으로 보임. 바로 실패시켜서 오류로 표시
+      networkMode: 'always',
     },
   },
 })
