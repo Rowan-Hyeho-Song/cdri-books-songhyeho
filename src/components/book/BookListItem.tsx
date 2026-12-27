@@ -27,6 +27,14 @@ function BookListItem({ book, viewMode, isOpen, onToggle }: BookListItemProps) {
     toggleRef.current?.focus({ preventScroll: true })
   }
 
+  const getArticleStyle = () => {
+    if (isClosedCard) return 'h-full'
+    if (viewMode === 'list') return 'border-b border-divider'
+
+    // 카드 보기에서 첫 책을 펼치면 위쪽 선도 표시
+    return 'border-b border-divider in-[li:first-child]:border-t'
+  }
+
   const getButtonStyle = () => {
     if (isClosedCard) return 'bottom-0 px-0'
 
@@ -46,7 +54,7 @@ function BookListItem({ book, viewMode, isOpen, onToggle }: BookListItemProps) {
       // 모양 바뀌면 새로 그려서 표지만 이동, 그대로인 책은 옆으로 밀리기만 함
       key={isOpen ? 'detail' : viewMode}
       layout="position"
-      className={`relative bg-white ${isClosedCard ? 'h-full' : 'border-b border-divider'}`}
+      className={`relative bg-white ${getArticleStyle()}`}
     >
       {renderContent()}
 
