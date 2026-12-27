@@ -1,3 +1,4 @@
+import { PAGE_SIZE } from '@/api/books'
 import BookList from '@/components/book/BookList'
 import BookListHeader from '@/components/book/BookListHeader'
 import BookListSkeleton from '@/components/book/BookListSkeleton'
@@ -5,14 +6,12 @@ import ErrorMessage from '@/components/common/ErrorMessage'
 import NoData from '@/components/common/NoData'
 import { useBookSearch } from '@/hooks/useBookSearch'
 import { useInfiniteScroll } from '@/hooks/useInfiniteScroll'
-import { useViewOptionStore } from '@/stores/viewOptionStore'
 
 interface SearchResultProps {
   query: string
 }
 
 export default function SearchResult({ query }: SearchResultProps) {
-  const pageSize = useViewOptionStore((state) => state.pageSize)
   const {
     data,
     isLoading,
@@ -23,7 +22,7 @@ export default function SearchResult({ query }: SearchResultProps) {
     isFetchingNextPage,
     isFetchNextPageError,
     fetchNextPage,
-  } = useBookSearch(query, pageSize)
+  } = useBookSearch(query)
 
   const endRef = useInfiniteScroll({
     enabled: hasNextPage && !isFetching && !isFetchNextPageError,
@@ -33,9 +32,17 @@ export default function SearchResult({ query }: SearchResultProps) {
   const books = data?.books ?? []
 
   const renderContent = () => {
-    if (isLoading) return <BookListSkeleton count={pageSize} />
+    if (isLoading) return <BookListSkeleton count={PAGE_SIZE} />
 
-    if (books.length > 0) return <BookList books={books} />
+    if (books.length > 0) {
+      return (
+        <BookList
+          books={books}
+          // 다음 목록 실패하면 갖고 있는 책은 다 보여줌
+          hasMore={hasNextPage && !isFetchNextPageError}
+        />
+      )
+    }
 
     if (isError) {
       return (

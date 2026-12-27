@@ -10,8 +10,8 @@ interface BookTitleProps {
 export default function BookTitle({ book, isColumn = false }: BookTitleProps) {
   return (
     <motion.div
-      layoutId={`title-${book.isbn}`}
-      layout="position"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       className={`flex min-w-0 flex-col ${isColumn ? '' : 'lg:flex-row lg:items-center lg:gap-4'}`}
     >
       <h2 className="truncate text-title3" title={book.title}>

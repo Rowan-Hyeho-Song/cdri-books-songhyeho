@@ -1,5 +1,7 @@
 const BOOK_SEARCH_URL = 'https://dapi.kakao.com/v3/search/book'
 
+export const PAGE_SIZE = 10
+
 export interface Book {
   title: string
   contents: string

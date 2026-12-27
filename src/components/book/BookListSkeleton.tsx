@@ -1,5 +1,9 @@
+import { motion } from 'motion/react'
+
 import { LIST_STYLE } from '@/components/book/listStyle'
+import { useCardColumns } from '@/hooks/useCardColumns'
 import { useViewOptionStore } from '@/stores/viewOptionStore'
+import { getFullRowCount } from '@/utils/grid'
 
 interface BookListSkeletonProps {
   count: number
@@ -8,17 +12,30 @@ interface BookListSkeletonProps {
 export default function BookListSkeleton({ count }: BookListSkeletonProps) {
   const viewMode = useViewOptionStore((state) => state.viewMode)
 
+  const columns = useCardColumns()
+  const isCard = viewMode === 'card'
+
+  // 카드는 최소 한 줄
+  const visibleCount = isCard
+    ? Math.max(getFullRowCount(count, columns), columns)
+    : count
+
   return (
-    <ul
-      aria-label="도서 목록을 불러오는 중"
-      className={`motion-safe:animate-pulse ${LIST_STYLE[viewMode]}`}
+    // 150ms 안에 불러오면 스켈레톤 안 보임
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.15, duration: 0.2 }}
     >
-      {Array.from({ length: count }, (_, index) => (
-        <li key={index}>
-          {viewMode === 'card' ? <CardSkeleton /> : <SummarySkeleton />}
-        </li>
-      ))}
-    </ul>
+      <ul
+        aria-label="도서 목록을 불러오는 중"
+        className={`motion-safe:animate-pulse ${LIST_STYLE[viewMode]}`}
+      >
+        {Array.from({ length: visibleCount }, (_, index) => (
+          <li key={index}>{isCard ? <CardSkeleton /> : <SummarySkeleton />}</li>
+        ))}
+      </ul>
+    </motion.div>
   )
 }
 

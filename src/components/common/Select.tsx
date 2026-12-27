@@ -56,7 +56,7 @@ export default function Select<T extends string | number>({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.15 }}
-            className="absolute inset-x-0 top-full z-10 mt-1.5 bg-white shadow-[0_0_4px_rgb(0_0_0/0.25)]"
+            className="absolute inset-x-0 top-full z-20 mt-1.5 bg-white shadow-[0_0_4px_rgb(0_0_0/0.25)]"
           >
             {otherOptions.map((option) => (
               <li key={option.value}>

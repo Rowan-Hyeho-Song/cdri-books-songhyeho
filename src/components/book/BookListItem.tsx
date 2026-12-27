@@ -1,4 +1,6 @@
-import { memo, useState } from 'react'
+import { motion } from 'motion/react'
+import { memo, useRef } from 'react'
+import { flushSync } from 'react-dom'
 
 import type { Book } from '@/api/books'
 import chevronIcon from '@/assets/icons/chevron.svg'
@@ -11,11 +13,19 @@ import type { ViewMode } from '@/stores/viewOptionStore'
 interface BookListItemProps {
   book: Book
   viewMode: ViewMode
+  isOpen: boolean
+  onToggle: (isbn: string) => void
 }
 
-function BookListItem({ book, viewMode }: BookListItemProps) {
-  const [isOpen, setIsOpen] = useState(false)
+function BookListItem({ book, viewMode, isOpen, onToggle }: BookListItemProps) {
+  const toggleRef = useRef<HTMLButtonElement>(null)
   const isClosedCard = viewMode === 'card' && !isOpen
+
+  const handleToggle = () => {
+    // 새로 그려진 버튼으로 포커스 옮김
+    flushSync(() => onToggle(book.isbn))
+    toggleRef.current?.focus({ preventScroll: true })
+  }
 
   const renderContent = () => {
     if (isOpen) return <BookDetail book={book} />
@@ -24,18 +34,21 @@ function BookListItem({ book, viewMode }: BookListItemProps) {
   }
 
   return (
-    <article
-      className={`relative ${isClosedCard ? '' : 'border-b border-divider'}`}
+    <motion.article
+      // 모양 바뀌면 새로 그려서 표지만 이동, 그대로인 책은 옆으로 밀리기만 함
+      key={isOpen ? 'detail' : viewMode}
+      layout="position"
+      className={`relative bg-white ${isClosedCard ? '' : 'border-b border-divider'}`}
     >
       {renderContent()}
 
-      {/* 접었다 펴도 포커스 안 날아가게 밖으로 뺌 */}
       <Button
+        ref={toggleRef}
         variant="secondary"
         size={isClosedCard ? 'small' : 'large'}
         aria-expanded={isOpen}
         aria-label={`${book.title} 상세보기`}
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={handleToggle}
         className={`absolute right-0 w-[calc(50%-4px)] ${
           isClosedCard
             ? 'bottom-0 px-0'
@@ -49,7 +62,7 @@ function BookListItem({ book, viewMode }: BookListItemProps) {
           className={`transition-transform ${isOpen ? '-rotate-90' : 'rotate-90'} ${isClosedCard ? 'max-sm:hidden' : ''}`}
         />
       </Button>
-    </article>
+    </motion.article>
   )
 }
 

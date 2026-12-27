@@ -1,6 +1,6 @@
 import { useInfiniteQuery, type InfiniteData } from '@tanstack/react-query'
 
-import { searchBooks, type BookSearchResponse } from '@/api/books'
+import { PAGE_SIZE, searchBooks, type BookSearchResponse } from '@/api/books'
 
 const MAX_PAGE = 50 // API 최대치
 
@@ -11,20 +11,17 @@ function mergePages(data: InfiniteData<BookSearchResponse>) {
   }
 }
 
-export function useBookSearch(query: string, pageSize: number) {
+export function useBookSearch(query: string) {
   return useInfiniteQuery({
-    queryKey: ['books', query, pageSize],
+    queryKey: ['books', query],
     queryFn: ({ pageParam, signal }) =>
-      searchBooks({ query, page: pageParam, size: pageSize, signal }),
+      searchBooks({ query, page: pageParam, size: PAGE_SIZE, signal }),
     initialPageParam: 1,
     getNextPageParam: (lastPage, _allPages, lastPageNumber) => {
       const isLastPage = lastPage.meta.is_end || lastPageNumber >= MAX_PAGE
       return isLastPage ? undefined : lastPageNumber + 1
     },
     select: mergePages,
-    // 개수만 바꿨을 때는 새 목록 올 때까지 기존 목록 유지
-    placeholderData: (previousData, previousQuery) =>
-      previousQuery?.queryKey[1] === query ? previousData : undefined,
     enabled: query !== '',
   })
 }

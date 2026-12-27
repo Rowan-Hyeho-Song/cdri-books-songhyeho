@@ -22,7 +22,8 @@ export default function BookCover({ book, size }: BookCoverProps) {
   const layoutId = `cover-${book.isbn}`
 
   return (
-    <div className={`relative shrink-0 ${SIZE_STYLE[size]}`}>
+    // 이동할 때 옆 책에 안 가리게 z-10
+    <div className={`relative z-10 shrink-0 ${SIZE_STYLE[size]}`}>
       {book.thumbnail ? (
         <motion.img
           layoutId={layoutId}
