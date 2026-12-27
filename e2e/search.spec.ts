@@ -1,0 +1,83 @@
+import { expect, test } from '@playwright/test'
+
+import { createBooks, mockBooks } from './mockBooks'
+
+test.beforeEach(({ page }) => mockBooks(page, createBooks(25)))
+
+test('검색하면 10권이 나오고 스크롤하면 이어서 나온다', async ({ page }) => {
+  await page.goto('/')
+  await page.getByLabel('도서 검색어').fill('리액트')
+  await page.getByLabel('도서 검색어').press('Enter')
+
+  const books = page.getByRole('article')
+  await expect(books).toHaveCount(10)
+  await expect(page.getByText('"리액트" 검색 결과')).toBeVisible()
+
+  await books.last().scrollIntoViewIfNeeded()
+  await expect(books).toHaveCount(20)
+
+  await books.last().scrollIntoViewIfNeeded()
+  await expect(books).toHaveCount(25)
+})
+
+test('상세 검색 조건은 새로고침해도 남아 있다', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: '상세검색' }).click()
+  await page.getByRole('button', { name: '검색 조건' }).click()
+  await page.getByText('저자명', { exact: true }).click()
+  await page.getByLabel('상세 검색어').fill('한강')
+  await page.getByRole('button', { name: '검색하기' }).click()
+
+  await expect(page.getByText('저자명: 한강')).toBeVisible()
+  await expect(page).toHaveURL(/target=person/)
+
+  await page.reload()
+  await expect(page.getByText('저자명: 한강')).toBeVisible()
+  await expect(page.getByRole('article')).toHaveCount(10)
+})
+
+test('구매하기를 누르면 새 탭에서 책 페이지가 열린다', async ({
+  page,
+  context,
+}) => {
+  await context.route('https://example.com/**', (route) =>
+    route.fulfill({ body: '책 페이지' }),
+  )
+  await page.goto('/?query=리액트')
+
+  const newTab = page.waitForEvent('popup')
+  await page.getByRole('link', { name: '구매하기' }).first().click()
+
+  await expect(await newTab).toHaveURL('https://example.com/book/1')
+})
+
+test('최근 검색 기록을 전체 삭제할 수 있다', async ({ page }) => {
+  await page.goto('/')
+  const input = page.getByLabel('도서 검색어')
+  await input.fill('리액트')
+  await input.press('Enter')
+  await expect(page.getByRole('article')).toHaveCount(10)
+
+  await input.click()
+  await expect(
+    page.getByRole('button', { name: '리액트', exact: true }),
+  ).toBeVisible()
+
+  await page.getByRole('button', { name: '전체 삭제' }).click()
+  await expect(page.getByText('최근 검색 기록')).toBeHidden()
+
+  await page.reload()
+  await input.click()
+  await expect(page.getByText('최근 검색 기록')).toBeHidden()
+})
+
+test('모바일 너비에서 가로로 넘치지 않는다', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  await page.goto('/?query=리액트')
+  await expect(page.getByRole('article').first()).toBeVisible()
+
+  const pageWidth = await page.evaluate(
+    () => document.documentElement.scrollWidth,
+  )
+  expect(pageWidth).toBeLessThanOrEqual(320)
+})

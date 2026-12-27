@@ -5,6 +5,8 @@ node_modules
 dist
 dist-ssr
 coverage
+test-results
+playwright-report
 *.tsbuildinfo
 
 # 환경 변수 (API Key 노출 방지)
