@@ -1,10 +1,10 @@
 @import 'tailwindcss';
 
-/* Figma의 Style 페이지에 정의된 디자인 토큰 */
+/* Figma Style 기준 */
 @theme {
   --font-sans: 'Noto Sans KR Variable', 'Noto Sans KR', sans-serif;
 
-  /* 색상 - Palette */
+  /* 팔레트 */
   --color-primary: #4880ee;
   --color-red: #e84118;
   --color-gray: #dadada;
@@ -12,13 +12,13 @@
   --color-black: #222222;
   --color-divider: #d2d6da;
 
-  /* 색상 - Text */
+  /* 텍스트 */
   --color-ink-title: #1a1e27;
   --color-ink: #353c49;
   --color-ink-secondary: #6d7582;
   --color-ink-subtitle: #8d94a0;
 
-  /* 글꼴 - Typography (크기 / 줄 높이 / 굵기) */
+  /* 타이포 */
   --text-title1: 1.5rem;
   --text-title1--line-height: 1.5rem;
   --text-title1--font-weight: 700;
@@ -43,12 +43,22 @@
   --text-caption--line-height: 1.5rem;
   --text-caption--font-weight: 500;
 
+  /* 책 소개용, 시안은 10px인데 읽기 힘들어서 키움 */
+  --text-description: 0.8125rem;
+  --text-description--line-height: 1.25rem;
+  --text-description--font-weight: 500;
+
   --text-small: 0.625rem;
   --text-small--line-height: 1.375rem;
   --text-small--font-weight: 500;
 }
 
 @layer base {
+  html {
+    /* 스크롤바 생길 때 화면 밀림 방지 */
+    scrollbar-gutter: stable;
+  }
+
   body {
     @apply bg-white font-sans text-ink;
   }
@@ -57,7 +67,7 @@
     @apply cursor-pointer disabled:cursor-not-allowed;
   }
 
-  /* 키보드로 이동할 때만 포커스 테두리를 보여준다. */
+  /* 포커스 테두리는 키보드로 이동할 때만 */
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
   }
