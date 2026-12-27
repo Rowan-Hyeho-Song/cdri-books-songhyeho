@@ -38,7 +38,7 @@ export function Button({
   )
 }
 
-/** 버튼 모양의 외부 링크. 항상 새 탭으로 연다. */
+// 외부 링크용, 무조건 새 탭
 export function ButtonLink({
   variant = 'primary',
   size = 'large',

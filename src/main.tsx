@@ -10,7 +10,7 @@ import '@/styles/index.css'
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      // 책 정보는 자주 바뀌지 않으므로 5분 동안은 다시 요청하지 않고 캐시를 사용한다.
+      // 책 정보는 잘 안 바뀌니까 5분 캐시
       staleTime: 5 * 60 * 1000,
       retry: 1,
     },

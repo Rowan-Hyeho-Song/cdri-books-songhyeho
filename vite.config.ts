@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
-    // tsconfig.app.json의 '@/' 경로 별칭을 그대로 사용한다.
+    // tsconfig의 @/ 경로 사용
     tsconfigPaths: true,
   },
 })

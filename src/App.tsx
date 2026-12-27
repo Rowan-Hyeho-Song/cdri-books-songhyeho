@@ -5,13 +5,16 @@ import { Navigate, Route, Routes } from 'react-router'
 import Header from '@/components/common/Header'
 import SearchPage from '@/pages/SearchPage'
 
-// 첫 화면이 아닌 찜 목록은 실제로 이동할 때 불러온다.
+// 찜 목록은 들어갈 때 로드
 const FavoritesPage = lazy(() => import('@/pages/FavoritesPage'))
 
 export default function App() {
   return (
-    // 운영체제에서 '동작 줄이기'를 켠 사용자에게는 움직임을 줄인다.
-    <MotionConfig reducedMotion="user">
+    // OS '동작 줄이기' 설정 따라감
+    <MotionConfig
+      reducedMotion="user"
+      transition={{ duration: 0.3, ease: 'easeOut' }}
+    >
       <Header />
       <main className="mx-auto max-w-[1000px] px-5 pt-10 pb-20 sm:pt-20">
         <Suspense fallback={null}>
