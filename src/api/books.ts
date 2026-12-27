@@ -2,6 +2,14 @@ const BOOK_SEARCH_URL = 'https://dapi.kakao.com/v3/search/book'
 
 export const PAGE_SIZE = 10
 
+export type SearchTarget = 'title' | 'person' | 'publisher'
+
+export const SEARCH_TARGETS: { value: SearchTarget; label: string }[] = [
+  { value: 'title', label: '제목' },
+  { value: 'person', label: '저자명' },
+  { value: 'publisher', label: '출판사' },
+]
+
 export interface Book {
   title: string
   contents: string
@@ -28,6 +36,7 @@ export interface BookSearchResponse {
 
 interface SearchBooksParams {
   query: string
+  target?: SearchTarget
   page: number
   size: number
   signal?: AbortSignal
@@ -35,6 +44,7 @@ interface SearchBooksParams {
 
 export async function searchBooks({
   query,
+  target,
   page,
   size,
   signal,
@@ -44,6 +54,7 @@ export async function searchBooks({
     page: String(page),
     size: String(size),
   })
+  if (target) params.set('target', target)
 
   const response = await fetch(`${BOOK_SEARCH_URL}?${params}`, {
     headers: {

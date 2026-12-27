@@ -1,6 +1,11 @@
 import { useInfiniteQuery, type InfiniteData } from '@tanstack/react-query'
 
-import { PAGE_SIZE, searchBooks, type BookSearchResponse } from '@/api/books'
+import {
+  PAGE_SIZE,
+  searchBooks,
+  type BookSearchResponse,
+  type SearchTarget,
+} from '@/api/books'
 
 const MAX_PAGE = 50 // API 최대치
 
@@ -11,11 +16,11 @@ function mergePages(data: InfiniteData<BookSearchResponse>) {
   }
 }
 
-export function useBookSearch(query: string) {
+export function useBookSearch(query: string, target?: SearchTarget) {
   return useInfiniteQuery({
-    queryKey: ['books', query],
+    queryKey: ['books', query, target],
     queryFn: ({ pageParam, signal }) =>
-      searchBooks({ query, page: pageParam, size: PAGE_SIZE, signal }),
+      searchBooks({ query, target, page: pageParam, size: PAGE_SIZE, signal }),
     initialPageParam: 1,
     getNextPageParam: (lastPage, _allPages, lastPageNumber) => {
       const isLastPage = lastPage.meta.is_end || lastPageNumber >= MAX_PAGE

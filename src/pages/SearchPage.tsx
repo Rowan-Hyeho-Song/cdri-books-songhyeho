@@ -1,6 +1,8 @@
 import { useSearchParams } from 'react-router'
 
+import { SEARCH_TARGETS, type SearchTarget } from '@/api/books'
 import PageTitle from '@/components/common/PageTitle'
+import DetailSearch from '@/components/search/DetailSearch'
 import SearchBox from '@/components/search/SearchBox'
 import SearchResult from '@/components/search/SearchResult'
 
@@ -8,31 +10,41 @@ export default function SearchPage() {
   // 새로고침, 뒤로가기해도 검색어 남게 URL로 관리
   const [searchParams, setSearchParams] = useSearchParams()
   const query = searchParams.get('query') ?? ''
+  // target 있으면 상세 검색, 없으면 전체 검색
+  const target = SEARCH_TARGETS.find(
+    ({ value }) => value === searchParams.get('target'),
+  )
 
-  const handleSearch = (keyword: string) => {
-    setSearchParams({ query: keyword })
+  // 파라미터를 통째로 바꿔서 전체 검색, 상세 검색 중 하나만 남음
+  const changeSearch = (params: Record<string, string>) => {
+    setSearchParams(params)
     // 스크롤 내린 상태에서 검색하면 결과 처음부터 보이게
     window.scrollTo(0, 0)
   }
 
-  const handleReset = () => {
-    setSearchParams({})
-    window.scrollTo(0, 0)
-  }
+  const handleDetailSearch = (keyword: string, newTarget: SearchTarget) =>
+    changeSearch({ query: keyword, target: newTarget })
 
   return (
     <>
       <PageTitle>도서 검색</PageTitle>
-      <div className="sticky top-0 z-30 mt-3 bg-white py-4">
+      <div className="sticky top-0 z-30 mt-3 flex flex-col gap-2 bg-white py-4 md:flex-row md:items-center md:gap-4">
         {/* 뒤로가기하면 입력창 값도 같이 바뀌게 key로 초기화 */}
         <SearchBox
-          key={query}
-          initialKeyword={query}
-          onSearch={handleSearch}
-          onReset={handleReset}
+          key={`${target?.value}-${query}`}
+          initialKeyword={target ? '' : query}
+          detailLabel={target && `${target.label}: ${query}`}
+          isSearched={query !== ''}
+          onSearch={(keyword) => changeSearch({ query: keyword })}
+          onReset={() => changeSearch({})}
+        />
+        <DetailSearch
+          initialTarget={target?.value}
+          initialKeyword={target ? query : ''}
+          onSearch={handleDetailSearch}
         />
       </div>
-      <SearchResult query={query} />
+      <SearchResult query={query} target={target} />
     </>
   )
 }
