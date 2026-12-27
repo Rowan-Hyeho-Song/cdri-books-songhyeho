@@ -29,7 +29,8 @@ export default function ScrollTopButton() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
-          className="fixed right-5 bottom-5 z-30 flex size-12 items-center justify-center rounded-full bg-white shadow-[0_0_8px_rgb(0_0_0/0.25)]"
+          // PC는 목록(960px) 오른쪽 24px 옆, 자리 없으면 화면 끝에서 20px
+          className="fixed right-[max(20px,calc(50%-552px))] bottom-5 z-30 flex size-12 items-center justify-center rounded-full bg-white shadow-[0_0_8px_rgb(0_0_0/0.25)] md:bottom-20"
         >
           <img src={chevronIcon} alt="" className="-rotate-90" />
         </motion.button>
