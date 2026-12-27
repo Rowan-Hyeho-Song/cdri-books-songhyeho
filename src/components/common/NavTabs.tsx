@@ -14,7 +14,7 @@ export default function NavTabs({ tabs }: NavTabsProps) {
     <nav className="flex gap-4 whitespace-nowrap sm:gap-14">
       {tabs.map(({ path, label }) => (
         <NavLink
-          key={path}
+          key={label}
           to={path}
           className="relative text-body2 sm:text-body1"
         >
