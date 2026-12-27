@@ -1,6 +1,10 @@
-import { useState, type SubmitEvent } from 'react'
+import { AnimatePresence } from 'motion/react'
+import { useCallback, useRef, useState, type SubmitEvent } from 'react'
 
 import searchIcon from '@/assets/icons/search.svg'
+import SearchHistory from '@/components/search/SearchHistory'
+import { useDismiss } from '@/hooks/useDismiss'
+import { useSearchHistoryStore } from '@/stores/searchHistoryStore'
 
 interface SearchBoxProps {
   initialKeyword: string
@@ -12,29 +16,70 @@ export default function SearchBox({
   onSearch,
 }: SearchBoxProps) {
   const [keyword, setKeyword] = useState(initialKeyword)
+  const [isHistoryOpen, setIsHistoryOpen] = useState(false)
+  const { keywords, addKeyword, removeKeyword } = useSearchHistoryStore()
+
+  const inputRef = useRef<HTMLInputElement>(null)
+  const closeHistory = useCallback(() => setIsHistoryOpen(false), [])
+  const containerRef = useDismiss<HTMLDivElement>(isHistoryOpen, closeHistory)
+
+  const search = (newKeyword: string) => {
+    setKeyword(newKeyword)
+    addKeyword(newKeyword)
+    closeHistory()
+    onSearch(newKeyword)
+  }
 
   const handleSubmit = (event: SubmitEvent) => {
     event.preventDefault()
 
     const trimmedKeyword = keyword.trim()
-    if (trimmedKeyword) onSearch(trimmedKeyword)
+    if (trimmedKeyword) search(trimmedKeyword)
+  }
+
+  const handleRemove = (removedKeyword: string) => {
+    removeKeyword(removedKeyword)
+    inputRef.current?.focus()
   }
 
   return (
-    <form
-      role="search"
-      onSubmit={handleSubmit}
-      className="flex h-[50px] max-w-[480px] items-center gap-[11px] rounded-full bg-light-gray px-2.5 outline-primary focus-within:outline-2"
-    >
-      <img src={searchIcon} alt="" />
-      <input
-        value={keyword}
-        onChange={(event) => setKeyword(event.target.value)}
-        placeholder="검색어를 입력하세요"
-        aria-label="도서 검색어"
-        enterKeyHint="search"
-        className="min-w-0 flex-1 text-caption text-black outline-none placeholder:text-ink-subtitle"
-      />
-    </form>
+    // 기록이 펼쳐져도 아래 목록 안 밀리게 absolute로 띄움
+    <div className="relative h-[50px] max-w-[480px]">
+      <div
+        ref={containerRef}
+        className="absolute inset-x-0 top-0 z-20 rounded-[25px] bg-light-gray outline-primary has-[input:focus]:outline-2"
+      >
+        <form
+          role="search"
+          onSubmit={handleSubmit}
+          className="flex h-[50px] items-center gap-[11px] px-2.5"
+        >
+          <img src={searchIcon} alt="" />
+          <input
+            ref={inputRef}
+            value={keyword}
+            onChange={(event) => setKeyword(event.target.value)}
+            onFocus={() => setIsHistoryOpen(true)}
+            onClick={() => setIsHistoryOpen(true)}
+            placeholder="검색어를 입력하세요"
+            aria-label="도서 검색어"
+            autoComplete="off"
+            spellCheck={false}
+            enterKeyHint="search"
+            className="min-w-0 flex-1 text-caption text-black outline-none placeholder:text-ink-subtitle"
+          />
+        </form>
+
+        <AnimatePresence>
+          {isHistoryOpen && keywords.length > 0 && (
+            <SearchHistory
+              keywords={keywords}
+              onSelect={search}
+              onRemove={handleRemove}
+            />
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
   )
 }
