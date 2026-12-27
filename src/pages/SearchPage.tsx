@@ -18,6 +18,7 @@ export default function SearchPage() {
           key={query}
           initialKeyword={query}
           onSearch={(keyword) => setSearchParams({ query: keyword })}
+          onReset={() => setSearchParams({})}
         />
       </div>
       <SearchResult query={query} />

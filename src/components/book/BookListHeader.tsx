@@ -24,7 +24,7 @@ export default function BookListHeader({ label, count }: BookListHeaderProps) {
       <CountText label={label} count={count} />
 
       {count > 0 && (
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ml-auto flex shrink-0 items-center gap-3">
           <Select
             label="한 번에 볼 개수"
             options={PAGE_SIZE_OPTIONS}

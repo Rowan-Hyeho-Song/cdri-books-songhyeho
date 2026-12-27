@@ -61,7 +61,11 @@ export default function SearchResult({ query }: SearchResultProps) {
 
   return (
     <section>
-      <BookListHeader label="도서 검색 결과" count={data?.totalCount ?? 0} />
+      <BookListHeader
+        // 입력창을 지워도 어떤 검색 결과인지 보이게
+        label={query ? `"${query}" 검색 결과` : '도서 검색 결과'}
+        count={data?.totalCount ?? 0}
+      />
 
       <div className="mt-9">
         {renderContent()}

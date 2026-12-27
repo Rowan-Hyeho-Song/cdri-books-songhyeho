@@ -1,6 +1,7 @@
 import { AnimatePresence } from 'motion/react'
 import { useCallback, useRef, useState, type SubmitEvent } from 'react'
 
+import closeIcon from '@/assets/icons/close.svg'
 import searchIcon from '@/assets/icons/search.svg'
 import SearchHistory from '@/components/search/SearchHistory'
 import { useDismiss } from '@/hooks/useDismiss'
@@ -9,11 +10,13 @@ import { useSearchHistoryStore } from '@/stores/searchHistoryStore'
 interface SearchBoxProps {
   initialKeyword: string
   onSearch: (keyword: string) => void
+  onReset: () => void
 }
 
 export default function SearchBox({
   initialKeyword,
   onSearch,
+  onReset,
 }: SearchBoxProps) {
   const [keyword, setKeyword] = useState(initialKeyword)
   const [isHistoryOpen, setIsHistoryOpen] = useState(false)
@@ -68,6 +71,17 @@ export default function SearchBox({
             enterKeyHint="search"
             className="min-w-0 flex-1 text-caption text-black outline-none placeholder:text-ink-subtitle"
           />
+          {/* 검색한 상태에서만 노출, 기록 삭제 버튼이랑 세로줄 맞춤 */}
+          {initialKeyword && (
+            <button
+              type="button"
+              aria-label="검색 초기화"
+              onClick={onReset}
+              className="mr-[15px] shrink-0"
+            >
+              <img src={closeIcon} alt="" />
+            </button>
+          )}
         </form>
 
         <AnimatePresence>

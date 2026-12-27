@@ -19,15 +19,18 @@ export default function SearchHistory({
       animate={{ height: 'auto', opacity: 1 }}
       exit={{ height: 0, opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="overflow-hidden"
+      className="overflow-hidden rounded-b-[25px]"
     >
       <ul aria-label="최근 검색어" className="pt-[7px] pb-4">
         {keywords.map((keyword) => (
-          <li key={keyword} className="flex h-10 items-center pr-[25px]">
+          <li
+            key={keyword}
+            className="group flex h-10 items-center pr-[25px] transition-colors hover:bg-divider/60"
+          >
             <button
               type="button"
               onClick={() => onSelect(keyword)}
-              className="h-full min-w-0 flex-1 truncate pl-[51px] text-left text-caption text-ink-subtitle -outline-offset-2 hover:text-ink"
+              className="h-full min-w-0 flex-1 truncate pl-[51px] text-left text-caption text-ink-subtitle -outline-offset-2 transition-colors group-hover:text-ink"
             >
               {keyword}
             </button>
