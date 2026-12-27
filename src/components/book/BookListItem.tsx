@@ -71,7 +71,8 @@ function BookListItem({ book, viewMode, isOpen, onToggle }: BookListItemProps) {
         <img
           src={chevronIcon}
           alt=""
-          className={`transition-transform ${isOpen ? '-rotate-90' : 'rotate-90'} ${isClosedCard ? 'max-sm:hidden' : ''}`}
+          // 돌리면 가로로 길어져서 정사각형으로, 한글이 살짝 아래에 있어서 1px 내림
+          className={`size-3.5 shrink-0 translate-y-px object-contain transition-transform ${isOpen ? '-rotate-90' : 'rotate-90'} ${isClosedCard ? 'max-sm:hidden' : ''}`}
         />
       </Button>
     </motion.article>
