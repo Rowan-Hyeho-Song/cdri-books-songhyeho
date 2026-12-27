@@ -6,7 +6,8 @@ import BookCover from '@/components/book/BookCover'
 import BookTitle from '@/components/book/BookTitle'
 import FavoriteButton from '@/components/book/FavoriteButton'
 import { ButtonLink } from '@/components/common/Button'
-import { formatPrice, getDisplayPrice, hasSalePrice } from '@/utils/price'
+import { formatPrice, getDisplayPrice, isDiscounted } from '@/utils/price'
+import { decodeText } from '@/utils/text'
 
 interface BookDetailProps {
   book: Book
@@ -23,8 +24,8 @@ export default function BookDetail({ book }: BookDetailProps) {
         </div>
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
           <h3 className="mt-4 text-body2 font-bold">책 소개</h3>
-          <p className="mt-3 text-description">
-            {book.contents || '등록된 책 소개가 없습니다.'}
+          <p className="mt-3 text-description break-words">
+            {decodeText(book.contents) || '등록된 책 소개가 없습니다.'}
           </p>
         </motion.div>
       </div>
@@ -35,7 +36,7 @@ export default function BookDetail({ book }: BookDetailProps) {
         className="flex w-full flex-col justify-end lg:ml-auto lg:w-60"
       >
         <dl className="mb-5 flex flex-col items-end gap-2 pr-1">
-          {hasSalePrice(book) ? (
+          {isDiscounted(book) ? (
             <>
               <PriceRow label="원가">
                 <s className="font-light">{formatPrice(book.price)}</s>
