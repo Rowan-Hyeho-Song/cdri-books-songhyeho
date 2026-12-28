@@ -21,7 +21,8 @@ export default function HeartIcon({ outlineIcon, isFilled }: HeartIconProps) {
             ? { type: 'spring', stiffness: 500, damping: 15 }
             : { duration: 0.15 }
         }
-        className="absolute inset-0 size-full"
+        // 애니메이션 기능을 못 받으면 크기가 안 바뀌어서 직접 켜고 끔
+        className={`absolute inset-0 size-full ${isFilled ? 'in-[.no-motion]:transform-none!' : 'in-[.no-motion]:hidden'}`}
       />
     </span>
   )

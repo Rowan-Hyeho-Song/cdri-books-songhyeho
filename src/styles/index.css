@@ -74,3 +74,10 @@
     @apply outline-2 outline-offset-2 outline-primary;
   }
 }
+
+/* 애니메이션 기능을 못 받았을 때 (App.tsx) */
+.no-motion [style*='opacity'] {
+  height: auto !important;
+  opacity: 1 !important;
+  transform: none !important;
+}

@@ -145,7 +145,7 @@ src
 | 검색 결과, PC | 100 | 96 | 100 | 100 | 0.4초 | 0.8초 | 0 |
 | 검색 결과, 모바일 | 91 | 96 | 100 | 100 | 1.8초 | 3.4초 | 0 |
 
-모바일은 두 화면 모두 88점(FCP 2.8초)이어서 아래 내용을 수정했습니다.
+모바일은 두 화면 모두 88점(FCP 2.8초)이어서 아래 내용을 수정했습니다. ([#21](https://github.com/Rowan-Hyeho-Song/cdri-books-songhyeho/issues/21))
 
 - JS를 받는 동안 빈 화면이 보여서 헤더를 `index.html`에 넣어 먼저 표시
 - 폰트 CSS와 motion 애니메이션 기능(`LazyMotion`)을 따로 불러오게 분리
@@ -188,7 +188,9 @@ src
 | 인터넷이 끊겼는데 검색 결과가 없다고 나옴 ([#16](https://github.com/Rowan-Hyeho-Song/cdri-books-songhyeho/issues/16)) | React Query의 `networkMode`를 `always`로 바꿔 바로 오류 안내와 다시 시도 버튼을 표시 |
 | 탭 두 개에서 찜하면 먼저 찜한 책이 사라짐 ([#17](https://github.com/Rowan-Hyeho-Song/cdri-books-songhyeho/issues/17)) | `storage` 이벤트로 다른 탭의 찜 목록과 검색 기록을 바로 반영 |
 | 월간지는 호가 달라도 ISBN이 같아 함께 찜됨 ([#11](https://github.com/Rowan-Hyeho-Song/cdri-books-songhyeho/issues/11)) | ISBN 대신 책 URL로 구분 |
-| 검색 결과에 같은 책이 두 번 나옴 (예: "하루키") | 책 URL이 같으면 먼저 나온 책만 표시 |
+| 검색 결과에 같은 책이 두 번 나옴 ([#19](https://github.com/Rowan-Hyeho-Song/cdri-books-songhyeho/issues/19)) | 책 URL이 같으면 먼저 나온 책만 표시 |
+| 상세검색을 Esc로 닫으면 포커스가 사라짐 ([#20](https://github.com/Rowan-Hyeho-Song/cdri-books-songhyeho/issues/20)) | 닫을 때 상세검색 버튼으로 포커스를 옮김 |
+| 애니메이션 파일을 못 받으면 검색 결과가 안 보임 ([#22](https://github.com/Rowan-Hyeho-Song/cdri-books-songhyeho/issues/22)) | 파일을 못 받으면 애니메이션 없이 바로 표시 |
 
 ## 시안에 없어 직접 정한 부분
 

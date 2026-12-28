@@ -144,3 +144,33 @@ test('표지를 불러올 수 없으면 기본 이미지를 보여준다', async
   await page.getByRole('button', { name: '카드로 보기' }).click()
   await expect(page.getByAltText('표지 없음')).toHaveCount(3)
 })
+
+test('애니메이션 파일을 못 받아도 책과 찜 표시가 보인다', async ({ page }) => {
+  await page.route('**/motionFeatures*', (route) => route.abort())
+  await page.goto('/?query=리액트')
+  await expect(page.getByRole('article')).toHaveCount(10)
+
+  // 투명해도 toBeVisible은 통과해서 투명한 요소가 남았는지 직접 확인
+  const countTransparent = () =>
+    page
+      .locator('main [style*="opacity"]')
+      .evaluateAll(
+        (elements) =>
+          elements.filter(
+            (element) => getComputedStyle(element).opacity !== '1',
+          ).length,
+      )
+  await expect.poll(countTransparent).toBe(0)
+
+  await page.getByRole('button', { name: '책 1 상세보기' }).click()
+  await expect(page.getByRole('heading', { name: '책 소개' })).toBeVisible()
+  expect(await countTransparent()).toBe(0)
+
+  const heartButton = page.getByRole('button', { name: '책 1 찜하기' })
+  const filledHeart = heartButton.locator('img').last()
+  await expect(filledHeart).toBeHidden()
+  await heartButton.click()
+  await expect(filledHeart).toBeVisible()
+  await heartButton.click()
+  await expect(filledHeart).toBeHidden()
+})
