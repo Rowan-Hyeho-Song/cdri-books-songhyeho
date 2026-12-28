@@ -8,7 +8,12 @@
     <title>CERTICOS BOOKS</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- JS를 받는 동안 빈 화면 대신 헤더를 먼저 표시 (Header.tsx와 같은 모양) -->
+      <header class="relative flex h-20 items-center justify-between px-5 pb-1.5 lg:px-[8.33%]">
+        <a href="/" class="text-caption font-bold whitespace-nowrap sm:text-title1">CERTICOS BOOKS</a>
+      </header>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

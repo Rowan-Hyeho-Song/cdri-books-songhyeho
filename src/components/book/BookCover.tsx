@@ -1,8 +1,8 @@
-import { motion } from 'motion/react'
+import * as motion from 'motion/react-m'
 import { useState } from 'react'
 
 import type { Book } from '@/api/books'
-import bookIcon from '@/assets/icon-book.png'
+import bookIcon from '@/assets/icon-book.webp?inline'
 import CoverHeartButton from '@/components/book/CoverHeartButton'
 import { getOriginalCoverUrl } from '@/utils/cover'
 

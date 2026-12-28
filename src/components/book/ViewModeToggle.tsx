@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import * as motion from 'motion/react-m'
 
 import cardIcon from '@/assets/icons/view-card.svg'
 import listIcon from '@/assets/icons/view-list.svg'

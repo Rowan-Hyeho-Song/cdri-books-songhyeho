@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import * as motion from 'motion/react-m'
 
 import { LIST_STYLE } from '@/components/book/listStyle'
 import { useCardColumns } from '@/hooks/useCardColumns'

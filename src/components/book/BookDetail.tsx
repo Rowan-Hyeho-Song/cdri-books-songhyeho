@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import * as motion from 'motion/react-m'
 import type { ReactNode } from 'react'
 
 import type { Book } from '@/api/books'

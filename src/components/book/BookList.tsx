@@ -1,4 +1,5 @@
-import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
+import { AnimatePresence, LayoutGroup } from 'motion/react'
+import * as motion from 'motion/react-m'
 import { useCallback, useState } from 'react'
 
 import type { Book } from '@/api/books'

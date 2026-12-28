@@ -5,8 +5,10 @@ import { BrowserRouter } from 'react-router'
 
 import App from '@/App'
 import { syncTabs } from '@/stores/syncTabs'
-import '@fontsource-variable/noto-sans-kr'
 import '@/styles/index.css'
+
+// 폰트 CSS가 커서 첫 화면을 막지 않게 따로 불러옴
+void import('@fontsource-variable/noto-sans-kr')
 
 const queryClient = new QueryClient({
   defaultOptions: {
