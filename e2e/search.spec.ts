@@ -21,6 +21,20 @@ test('검색하면 10권이 나오고 스크롤하면 이어서 나온다', asyn
   await expect(books).toHaveCount(25)
 })
 
+test('같은 책이 다시 오면 한 번만 보여준다', async ({ page }) => {
+  const books = createBooks(25)
+  // 같은 페이지 안(4, 5번째), 다음 페이지(12번째)에 같은 책이 또 오는 경우
+  books[4] = books[3]
+  books[11] = books[3]
+  await mockBooks(page, books)
+  await page.goto('/?query=리액트')
+  await expect(page.getByRole('article')).toHaveCount(9)
+
+  await page.getByRole('article').last().scrollIntoViewIfNeeded()
+  await expect(page.getByRole('heading', { name: '책 20' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '책 4' })).toHaveCount(1)
+})
+
 test('상세 검색 조건은 새로고침해도 남아 있다', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: '상세검색' }).click()

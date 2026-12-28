@@ -10,12 +10,13 @@ import {
   type BookSearchResponse,
   type SearchTarget,
 } from '@/api/books'
+import { removeDuplicateBooks } from '@/utils/books'
 
 const MAX_PAGE = 50 // API 최대치
 
 function mergePages(data: InfiniteData<BookSearchResponse>) {
   return {
-    books: data.pages.flatMap((page) => page.documents),
+    books: removeDuplicateBooks(data.pages.flatMap((page) => page.documents)),
     totalCount: data.pages[0].meta.total_count,
   }
 }
@@ -41,7 +42,7 @@ function toPage({ meta, documents }: BookSearchResponse) {
   const totalPages = Math.ceil(meta.pageable_count / PAGE_SIZE)
 
   return {
-    books: documents,
+    books: removeDuplicateBooks(documents),
     totalCount: meta.total_count,
     totalPages: Math.min(totalPages, MAX_PAGE),
   }
