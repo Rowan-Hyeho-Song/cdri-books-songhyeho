@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useRef, useState, type KeyboardEvent } from 'react'
 
 import type { SearchTarget } from '@/api/books'
 import { Button } from '@/components/common/Button'
@@ -32,8 +32,17 @@ export default function DetailSearch({
     buttonRef.current?.focus()
   }
 
+  // 닫는 건 useDismiss가 하고, 여기서는 포커스만 버튼으로 돌려줌
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (isOpen && event.key === 'Escape') buttonRef.current?.focus()
+  }
+
   return (
-    <div ref={containerRef} className="flex-1 md:relative md:flex-none">
+    <div
+      ref={containerRef}
+      onKeyDown={handleKeyDown}
+      className="flex-1 md:relative md:flex-none"
+    >
       <Button
         ref={buttonRef}
         variant="outline"

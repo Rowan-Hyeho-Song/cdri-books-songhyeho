@@ -51,6 +51,17 @@ test('상세 검색 조건은 새로고침해도 남아 있다', async ({ page }
   await expect(page.getByRole('article')).toHaveCount(10)
 })
 
+test('상세검색을 Esc로 닫으면 포커스가 버튼으로 돌아온다', async ({ page }) => {
+  await page.goto('/')
+  const button = page.getByRole('button', { name: '상세검색', exact: true })
+  await button.click()
+  await expect(page.getByLabel('상세 검색어')).toBeFocused()
+
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toBeHidden()
+  await expect(button).toBeFocused()
+})
+
 test('구매하기를 누르면 새 탭에서 책 페이지가 열린다', async ({
   page,
   context,
