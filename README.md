@@ -18,18 +18,20 @@ CDRI 프론트엔드 사전과제로 제작했습니다.
 
 Node.js `20.19` 이상 또는 `22.12` 이상이 필요합니다.
 
+메일로 받은 `.env`가 있으면 프로젝트 최상위 폴더에 넣고 2번은 건너뜁니다.
+
 ```bash
 # 1. 패키지 설치
 npm install
 
-# 2. 환경 변수 파일 생성
-cp .env.example .env
+# 2. 환경 변수 파일 생성 (이미 있으면 덮어쓰지 않음)
+cp -n .env.example .env
 
 # 3. 실행 (http://localhost:5173)
 npm run dev
 ```
 
-`.env`에는 [카카오 개발자](https://developers.kakao.com)에서 발급받은 REST API 키를 넣습니다.
+직접 만들 때는 `.env`에 [카카오 개발자](https://developers.kakao.com)에서 발급받은 REST API 키를 넣습니다.
 
 ```text
 KAKAO_REST_API_KEY=발급받은_REST_API_키
